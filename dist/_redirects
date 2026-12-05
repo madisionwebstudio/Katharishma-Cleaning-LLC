@@ -1,0 +1,28 @@
+# Force primary host
+https://www.katharismacleaningllc.com/*  https://katharismacleaningllc.com/:splat  301!
+http://www.katharismacleaningllc.com/*   https://katharismacleaningllc.com/:splat  301!
+
+# Old WordPress canonical paths and archives
+/services__trashed/*        /:splat                 301
+/services__trashed          /#services-h            301
+/services                   /#services-h            301
+/services/                  /#services-h            301
+/category/uncategorized/*   /blog/                  301
+/category/*                 /blog/                  301
+/author/*                   /blog/                  301
+/feed/*                     /blog/                  301
+/comments/feed/*            /blog/                  301
+/home-page/                 /                       301
+/sitemap_index.xml          /sitemap.xml            301
+/page-sitemap.xml           /sitemap.xml            301
+/post-sitemap.xml           /sitemap.xml            301
+/category-sitemap.xml       /sitemap.xml            301
+/wp-sitemap.xml             /sitemap.xml            301
+/wp-login.php               /                       301
+/wp-admin/*                 /                       301
+/xmlrpc.php                 /                       410
+/commercial-cleaning/       /office-cleaning/       301
+/about/                     /how-we-work/           301
+/faq/                       /help/                  301
+/careers/                   /job-application/       301
+/book/                      /booking-page/          301
