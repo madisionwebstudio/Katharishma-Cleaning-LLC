@@ -1,4 +1,4 @@
-import { SITE, SERVICES, REVIEWS, COMPARE, esc } from './site.mjs';
+import { SITE, SERVICES, REVIEWS, COMPARE, WORK, AWARDS, esc } from './site.mjs';
 
 // Inline SVG icons (stroke-based, 24px grid). Decorative: aria-hidden.
 const P = {
@@ -41,18 +41,99 @@ export const btn = (href, label, variant = 'primary', track = 'quote_cta_click',
 export const trustPoints = () => `
 <ul class="trust-list">
   <li>${icon('shield')}<span>Background-checked cleaners</span></li>
-  <li>${icon('heart')}<span>100% satisfaction guarantee</span></li>
+  <li>${icon('heart')}<span>24-hour satisfaction guarantee</span></li>
   <li>${icon('card')}<span>Card charged only after your clean</span></li>
   <li>${icon('sparkle')}<span>Supplies & equipment included</span></li>
 </ul>`;
 
-// Credentials as published by BRAVA Magazine (see docs/OWNER-INPUT.md to confirm).
+// [width, height, file suffix if different] of the files in src/assets/img/photos (name-<w>.webp/.jpg).
+const IMG = {
+  'svc-standard': [[640, 480], [1200, 900]], 'svc-deep': [[640, 480], [1200, 900]],
+  'svc-move': [[640, 480], [1200, 900]], 'svc-office': [[640, 480], [900, 675, 1200]],
+  'why': [[640, 800], [1200, 1501]],
+  'blog-preparing': [[640, 360], [1200, 675]], 'blog-expect': [[640, 360], [1200, 675]],
+  'blog-hiring': [[640, 360], [1200, 675]], 'blog-tipping': [[640, 360], [900, 506, 1200]],
+  'work-faucet': [[480, 480], [800, 800]], 'work-cabinet': [[480, 480], [800, 800]],
+  'work-drawer': [[480, 480], [800, 800]], 'work-bathroom': [[480, 480], [800, 800]],
+  'award-nextdoor-2025': [[480, 512], [800, 853]], 'award-peoples-choice-2026': [[480, 162], [740, 250]],
+};
+// Responsive <picture>: WebP with JPEG fallback, explicit size (no layout shift),
+// lazy by default; pass eager for above-the-fold images.
+export const picture = (name, alt, sizes = '100vw', { eager = false, cls = '' } = {}) => {
+  const v = IMG[name];
+  if (!v) throw new Error(`Unknown image ${name}`);
+  const set = (ext) => v.map(([w, , f = w]) => `/assets/img/photos/${name}-${f}.${ext} ${w}w`).join(', ');
+  const [w, h] = v[0];
+  return `<picture${cls ? ` class="${cls}"` : ''}><source type="image/webp" srcset="${set('webp')}" sizes="${sizes}"><img src="/assets/img/photos/${name}-${w}.jpg" srcset="${set('jpg')}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></picture>`;
+};
+
+// Recognition: see AWARDS in site.mjs for sources.
 export const credentialStrip = () => `
 <section class="cred" aria-label="Recognition and memberships">
   <div class="wrap cred__inner">
-    <p class="cred__award">${icon('award')}<span><strong>Nextdoor Neighborhood Faves</strong> winner, 2024 &amp; 2025</span></p>
-    <p class="cred__members"><span class="cred__label">Member of</span> Fitchburg Chamber of Commerce · ISSA · MABA · AASCW</p>
+    <p class="cred__award">${icon('award')}<span><strong>Nextdoor Neighborhood Fave</strong> 2024 &amp; 2025 · <strong>Madison.com People’s Choice</strong> ’26 Favorite</span></p>
+    <p class="cred__members"><span class="cred__label">Member of</span> ${AWARDS.members.join(' · ')}</p>
     <p class="cred__press"><span class="cred__label">As featured in</span> <a href="${SITE.brava}" rel="noopener" target="_blank">BRAVA Magazine</a></p>
+  </div>
+</section>`;
+
+// Real before/after photos from the business's Nextdoor gallery.
+export const workGrid = (pick = WORK) => `
+    <div class="gallery">${pick.map((w) => `
+      <figure class="gallery__item">
+        ${picture(w.img, w.alt, '(min-width: 1100px) 260px, 46vw')}
+        <figcaption><strong>${w.title}</strong> ${w.text}</figcaption>
+      </figure>`).join('')}
+    </div>`;
+export const workGallery = ({ tint = false, heading = 'Real results from real Katharisma cleans', intro = 'Unedited before-and-after photos from our own jobs, the kind of detail work that’s included in a deep or move-out clean.', pick = WORK } = {}) => `
+<section class="section${tint ? ' section--tint' : ''}" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Our work</p>
+      <h2 id="work-h">${heading}</h2>
+      <p>${intro}</p>
+    </div>
+    ${workGrid(pick)}
+    <p class="section__foot"><a class="link-arrow" href="${SITE.social.nextdoor}" rel="noopener" target="_blank">See more photos and neighbor recommendations on Nextdoor ${icon('arrow')}</a></p>
+  </div>
+</section>`;
+
+// "Which cleaning do I need?" Based on the owner's own guidance (Site-content PDF).
+export const cleaningGuide = ({ tint = true } = {}) => `
+<section class="section${tint ? ' section--tint' : ''}" aria-labelledby="guide-h">
+  <div class="wrap guide">
+    <div class="section__head">
+      <p class="eyebrow">Not sure which to book?</p>
+      <h2 id="guide-h">Which cleaning do I need?</h2>
+      <p>Answer two quick questions. It’s the same rule of thumb we use when we quote.</p>
+    </div>
+    <form class="guide__form" data-guide aria-describedby="guide-h">
+      <fieldset><legend>1. Is the home empty or furnished?</legend>
+        <label class="chip"><input type="radio" name="g-home" value="empty"> Empty (moving in or out)</label>
+        <label class="chip"><input type="radio" name="g-home" value="furnished"> Furnished / lived-in</label>
+      </fieldset>
+      <fieldset data-guide-q2 hidden><legend>2. When was it last cleaned professionally?</legend>
+        <label class="chip"><input type="radio" name="g-last" value="recent"> Within the last month</label>
+        <label class="chip"><input type="radio" name="g-last" value="old"> Longer ago, or never</label>
+      </fieldset>
+    </form>
+    <div class="guide__results" aria-live="polite">
+      <article class="guide__res" data-res="move">
+        <p class="card__kicker">Empty home</p>
+        <h3><a href="/move-in-out-cleaning/">Move-In / Move-Out Cleaning</a></h3>
+        <p>Ideal for rental turnovers, property sales and new tenants. Inside cabinets, appliances and all surfaces so the home is ready for its next chapter. Additional charges may apply depending on condition.</p>
+      </article>
+      <article class="guide__res" data-res="deep">
+        <p class="card__kicker">Furnished, not cleaned recently</p>
+        <h3><a href="/deep-cleaning/">Deep Cleaning</a></h3>
+        <p>Perfect for first-time clients and homes with pets or small children; we suggest it about twice a year. Reaches behind and under furniture, baseboards, light fixtures, grease and soap scum.</p>
+      </article>
+      <article class="guide__res" data-res="standard">
+        <p class="card__kicker">Furnished, cleaned within a month</p>
+        <h3><a href="/standard-cleaning/">Standard (Maintenance) Cleaning</a></h3>
+        <p>Keeps your home consistently fresh, prevents buildup and helps extend the life of your appliances: dusting, vacuuming, mopping, kitchen and bathroom surfaces, corners and edges.</p>
+      </article>
+    </div>
   </div>
 </section>`;
 
@@ -60,6 +141,7 @@ export const serviceCards = (exclude) => `
 <div class="cards cards--services">
   ${SERVICES.filter((s) => s.slug !== exclude).map((s) => `
   <article class="card card--service">
+    ${picture(s.img, '', '(min-width: 1100px) 270px, (min-width: 640px) 45vw, 92vw', { cls: 'card__media' })}
     <span class="card__icon">${icon(s.icon)}</span>
     <p class="card__kicker">${s.short}</p>
     <h3 class="card__title"><a href="/${s.slug}/">${s.name}</a></h3>
@@ -177,7 +259,7 @@ export const quoteForm = ({ id = 'quote', page = '/', service = '', full = false
   <p class="qform__error" role="alert" hidden>Please fix the highlighted fields.</p>
 </form>`;
 
-export const ctaBand = (h = 'Ready for a cleaner home?', p = 'Get an instant price online, request a free quote, or give us a call. Background-checked cleaners and a 100% satisfaction guarantee on every visit.') => `
+export const ctaBand = (h = 'Ready for a cleaner home?', p = 'Get an instant price online, request a free quote, or give us a call. Background-checked cleaners and a satisfaction guarantee on every visit.') => `
 <section class="cta-band" aria-labelledby="cta-h">
   <div class="wrap cta-band__inner">
     <div>

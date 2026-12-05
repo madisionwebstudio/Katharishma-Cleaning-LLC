@@ -1,4 +1,4 @@
-import { SITE, SERVICES, esc } from './site.mjs';
+import { SITE, SERVICES, AWARDS, esc } from './site.mjs';
 import { icon } from './components.mjs';
 
 const ORG_ID = `${SITE.url}/#business`;
@@ -13,7 +13,7 @@ export const businessSchema = () => ({
   alternateName: SITE.shortName,
   url: `${SITE.url}/`,
   logo: `${SITE.url}/assets/img/logo.png`,
-  image: `${SITE.url}/assets/img/og-image.jpg`,
+  image: [`${SITE.url}/assets/img/og-image.jpg`, ...['work-faucet', 'work-cabinet', 'work-drawer'].map((n) => `${SITE.url}/assets/img/photos/${n}-800.jpg`)],
   telephone: SITE.phoneE164,
   email: SITE.email,
   founder: { '@type': 'Person', name: SITE.founder },
@@ -24,8 +24,8 @@ export const businessSchema = () => ({
   ],
   openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '16:00' }],
   paymentAccepted: 'Credit card, Debit card',
-  award: ['Nextdoor Neighborhood Faves 2024', 'Nextdoor Neighborhood Faves 2025'],
-  memberOf: ['Fitchburg Chamber of Commerce', 'ISSA', 'MABA', 'AASCW'].map((n) => ({ '@type': 'Organization', name: n })),
+  award: ['Nextdoor Neighborhood Fave 2024', 'Nextdoor Neighborhood Fave 2025', 'Madison.com People’s Choice 2026 Favorite'],
+  memberOf: AWARDS.members.map((n) => ({ '@type': 'Organization', name: n })),
   sameAs: Object.values(SITE.social),
   hasOfferCatalog: {
     '@type': 'OfferCatalog', name: 'Cleaning services',
@@ -68,7 +68,7 @@ const header = (path) => `
   <div class="wrap topbar__inner">
     <p>${icon('pin')} Serving Madison &amp; Dane County, WI</p>
     <p>${icon('clock')} Office: ${SITE.hours.office}</p>
-    <p>${icon('heart')} 100% satisfaction guarantee</p>
+    <p>${icon('heart')} 24-hour satisfaction guarantee</p>
   </div>
 </div>
 <header class="header">
@@ -90,11 +90,13 @@ const footer = () => `
   <div class="wrap footer__grid">
     <div class="footer__brand">
       <picture><source srcset="/assets/img/logo-white.webp" type="image/webp"><img src="/assets/img/logo-white.png" alt="${SITE.name}" width="160" height="63" loading="lazy"></picture>
-      <p>Locally owned house and office cleaning serving ${SITE.serviceArea}.</p>
+      <p>Woman- and minority-owned house and office cleaning serving ${SITE.serviceArea}.</p>
+      <p class="footer__award">${icon('award')} Nextdoor Neighborhood Fave 2024 &amp; 2025 · People’s Choice ’26 Favorite</p>
       <ul class="social">
         <li><a href="${SITE.social.facebook}" rel="noopener" target="_blank" aria-label="Facebook">${icon('facebook')}</a></li>
         <li><a href="${SITE.social.instagram}" rel="noopener" target="_blank" aria-label="Instagram">${icon('instagram')}</a></li>
         <li><a href="${SITE.social.linkedin}" rel="noopener" target="_blank" aria-label="LinkedIn">${icon('linkedin')}</a></li>
+        <li><a href="${SITE.social.nextdoor}" rel="noopener" target="_blank" aria-label="Nextdoor">${icon('home')}</a></li>
       </ul>
     </div>
     <div>

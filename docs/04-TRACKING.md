@@ -22,6 +22,7 @@ One delegated click listener in `src/assets/js/site.js` sends each event **once 
 | `form_start_quote` / `form_start_job` | First keystroke in a form | No (funnel diagnostic) |
 | `booking_complete` | `/thank-you/?booked=1` loaded (only if Launch27 is set to redirect there; see 4.3) | **Yes** |
 | `job_application` | Careers form submitted | No (keep recruiting separate from sales leads) |
+| `guide_result` | Visitor completes the “Which cleaning do I need?” guide (`result`: move / deep / standard) | No (shows which service people need) |
 | `nav_click` | Secondary buttons on thank-you/404 pages | No |
 
 Every click event includes `link_text`, `link_url` and `page_location_path`, so you can see which page and which button produced the call.

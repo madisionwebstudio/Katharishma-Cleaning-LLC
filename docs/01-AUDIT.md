@@ -52,6 +52,8 @@ Audited 5 December 2026. Method: crawled every URL in the site's XML sitemaps, i
 - The homepage hero ZIP field passes `?zip=` to the booking page, but the Launch27 iframe ignores it (it looks functional but does nothing).
 - Office/commercial cleaning is offered (Contact page, job page, BRAVA profile) but has no page, so it cannot rank or convert.
 - Testimonial photos are theme stock images (`testimonials-5.jpg` etc.), not the actual reviewers, which undermines authenticity.
+- The business has **real before/after job photos and award photos on its Nextdoor page** that the website never uses. The media library itself contains no photos of real jobs (only theme stock, AI-style images and Canva graphics). The redesign brings the Nextdoor photos onto the site.
+- The website's guarantee and cancellation copy contradicts the owner's July 2025 Terms of Service (full refund vs. partial refund; 24 h vs. 8 h / 3 h / $50). See 06-OWNER-INPUT.
 - Strong credentials (Nextdoor Neighborhood Faves 2024 & 2025, Fitchburg Chamber, ISSA, MABA, AASCW, BRAVA feature) appear nowhere on the site.
 - "Highly rated by other customers" and "certified cleaner" claims are made without supporting detail.
 - Footer credits the theme vendor ("Handcrafted with ♥ by ThemeStreet").

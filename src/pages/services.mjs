@@ -1,5 +1,5 @@
-import { SITE, CHECKLIST, FAQ, REVIEWS } from '../site.mjs';
-import { icon, btn, breadcrumbs, checklist, compareTable, faqList, quoteForm, ctaBand, reviewCard, serviceCards, steps, trustPoints } from '../components.mjs';
+import { SITE, CHECKLIST, FAQ, REVIEWS, SERVICES } from '../site.mjs';
+import { icon, btn, breadcrumbs, checklist, compareTable, faqList, quoteForm, ctaBand, reviewCard, serviceCards, steps, trustPoints, picture, workGrid } from '../components.mjs';
 
 const serviceSchema = (slug, name, desc, type) => ({
   '@type': 'Service',
@@ -45,11 +45,14 @@ function servicePage(o) {
       <h2 id="intro-h">${o.introH}</h2>
       ${o.intro}
     </div>
+    <div class="intro-side">
+    ${picture(SERVICES.find((x) => x.slug === o.slug).img, o.imgAlt, '(min-width: 960px) 420px, 92vw', { cls: 'intro-side__img' })}
     <aside class="panel">
       <h3>${o.asideH}</h3>
       <ul class="contact-list">${o.aside.map(([i, t, s]) => `<li>${icon(i)}<span><strong>${t}</strong><small>${s}</small></span></li>`).join('')}</ul>
       ${o.asideCta}
     </aside>
+    </div>
   </div>
 </section>
 
@@ -63,6 +66,8 @@ ${o.checklist ? `
     </div>
     ${checklist(o.checklist)}
     <p class="note">Inside windows are available on request for an additional charge. Extras such as inside the fridge or oven can be added in the <a href="/booking-page/" data-track="booking_click">booking form</a>.</p>
+    ${o.work ? `<h3 class="gallery__h">Detail work from real Katharisma cleans</h3>${workGrid()}
+    <p class="note">Before-and-after photos from our own jobs. See more on <a href="${SITE.social.nextdoor}" rel="noopener" target="_blank">our Nextdoor page</a>.</p>` : ''}
   </div>
 </section>` : ''}
 
@@ -124,20 +129,21 @@ export default [
     eyebrow: 'Standard cleaning',
     h1: 'Standard house cleaning in Madison, WI',
     lead: 'Come home to a clean, fresh-smelling home without giving up your evenings. We keep your kitchen, bathrooms and living spaces in order at the frequency you choose.',
-    primaryCta: bookBtn, formService: 'Standard cleaning',
+    primaryCta: bookBtn, formService: 'Standard cleaning', imgAlt: 'Wiping down a kitchen counter',
     introH: 'Reclaim your time. Come home to your oasis.',
     intro: `<p>Coming home from work to a list of chores brings joy to no one. You’d rather spend time with your family, catch up with a friend, start that online course or finally get to the book on your nightstand. Those aren’t luxuries. They’re priorities.</p>
       <p>With our standard cleaning service, we keep your space spotless on a schedule that suits you, so your home is a place to rest and recharge, not another job on your list.</p>
       <p><strong>Bathrooms</strong> are the most frequented rooms in the house, so every visit includes scrubbing toilets, tubs and showers, cleaning sinks and countertops and polishing mirrors. In the <strong>kitchen</strong>, we clean countertops and the sink, wipe appliances and the outside of the fridge and stove, and clean the microwave inside and out.</p>
+      <p>Regular maintenance cleaning prevents buildup, keeps your home consistently fresh and helps extend the life of your appliances. It’s the right choice if your home has been professionally cleaned within the last month.</p>
       <p>New to Katharisma, or it’s been a while since your last professional clean? We recommend starting with a <a href="/deep-cleaning/">Deep Cleaning</a> so your standard visits start from a clean slate.</p>`,
     asideH: 'Why clients choose recurring cleaning',
-    aside: [['calendar', 'A schedule that fits', 'Choose the frequency that works for your household'], ['user', 'Consistent quality', 'Clients note our cleaners are on time, professional and thorough'], ['card', 'Pay after each clean', 'Your card is charged only once the job is done'], ['heart', 'Satisfaction guaranteed', 'Re-clean within 24 hours, or your money back']],
+    aside: [['calendar', 'A schedule that fits', 'Choose the frequency that works for your household'], ['user', 'A familiar face', 'We try to send the same cleaner and always tell you who’s coming'], ['card', 'Pay after each clean', 'Your card is charged only once the job is done'], ['heart', 'Satisfaction guaranteed', 'Tell us within 24 hours and we’ll re-clean the affected areas free']],
     asideCta: btn('/booking-page/', 'See my price', 'light', 'booking_click'),
     checklistH: 'What’s included in a standard clean', checklist: CHECKLIST.standard,
     compare: 'standard',
     review: REVIEWS[1],
-    faq: [FAQ.price, FAQ.extras, FAQ.home, FAQ.cancel, FAQ.supplies],
-    ctaH: 'Get your evenings back', ctaP: 'See your price in seconds, or ask for a free quote. Background-checked cleaners, supplies included, and a 100% satisfaction guarantee.',
+    faq: [FAQ.price, FAQ.same, FAQ.extras, FAQ.home, FAQ.cancel, FAQ.pets],
+    ctaH: 'Get your evenings back', ctaP: 'See your price in seconds, or ask for a free quote. Background-checked cleaners, supplies included, and a 24-hour satisfaction guarantee.',
   }),
 
   servicePage({
@@ -147,34 +153,36 @@ export default [
     eyebrow: 'Deep cleaning',
     h1: 'Deep cleaning services in Madison, WI',
     lead: 'A thorough, top-to-bottom clean that reaches the hard-to-reach and often-skipped areas of your home. The best way to start fresh, and our recommendation for every first-time client.',
-    primaryCta: bookBtn, formService: 'Deep cleaning',
+    primaryCta: bookBtn, formService: 'Deep cleaning', imgAlt: 'Cleaning a glass door in a bright kitchen', work: true,
     introH: 'When it’s time to go deeper',
     intro: `<p>You’ve kept your home clean and tidy, but you know it’s time for a thorough session. Our Deep Cleaning service is designed to get your home as clean as possible, reaching the out-of-sight and hard-to-access areas that day-to-day routines skip.</p>
       <p><strong>It removes more germs.</strong> Deep cleaning allows more time for disinfecting, scrubbing and tackling the tricky spots people tend to overlook.</p>
       <p><strong>It helps with allergies.</strong> Dust, pollen and pet hair collect in the nooks and crannies of a home. Anyone with allergies or asthma knows the difference a properly cleaned home makes.</p>
       <p><strong>It helps keep pests away.</strong> Neglected areas can attract unwanted guests. A deep clean removes the crumbs and residue that invite them in.</p>
-      <p>Many clients book a deep clean first and then keep things in shape with <a href="/standard-cleaning/">Standard Cleaning</a>. Others book it occasionally as a seasonal reset.</p>`,
+      <p><strong>It tackles what regular cleaning can’t.</strong> We go behind and under furniture and appliances where our tools can reach, wash baseboards, clean light switches and fixtures, and remove grease, soap scum and stubborn buildup.</p>
+      <p>Deep cleaning is perfect for first-time clients and ideal for families with pets or small children. We suggest a deep clean about twice a year, keeping things in shape in between with <a href="/standard-cleaning/">Standard Cleaning</a>.</p>`,
     asideH: 'Who deep cleaning is for',
-    aside: [['star', 'First-time clients', 'Start your cleaning plan on a clean note'], ['clock', 'It’s been a while', 'No professional clean recently? Start here'], ['leaf', 'Allergy sufferers', 'Remove built-up dust, pollen and pet hair'], ['calendar', 'Seasonal resets', 'Book it occasionally as a one-time clean']],
+    aside: [['star', 'First-time clients', 'Start your cleaning plan on a clean note'], ['clock', 'It’s been a while', 'Not cleaned professionally in the last month? Start here'], ['heart', 'Pets & small children', 'Remove built-up dust, pet hair and grime'], ['calendar', 'Twice a year', 'Our suggested rhythm for a top-to-bottom reset']],
     asideCta: btn('/booking-page/', 'Book a deep clean', 'light', 'booking_click'),
     checklistH: 'What’s included in a deep clean', checklistP: 'Everything in our standard clean, plus the detail work that makes the difference.', checklist: CHECKLIST.deep,
     compare: 'deep',
     review: REVIEWS[0],
-    faq: [FAQ.first, FAQ.price, FAQ.extras, FAQ.supplies, FAQ.guarantee],
+    faq: [FAQ.first, FAQ.price, FAQ.extras, FAQ.pets, FAQ.guarantee],
     ctaH: 'Start fresh with a deep clean', ctaP: 'See your price instantly online or request a free quote. Your card isn’t charged until the cleaning is complete.',
   }),
 
   servicePage({
     slug: 'move-in-out-cleaning', crumb: 'Move-In/Out Cleaning', icon: 'box', schemaName: 'Move-In and Move-Out Cleaning', serviceType: 'Move-in/move-out cleaning',
     title: 'Move-In & Move-Out Cleaning in Madison, WI | Katharisma',
-    description: 'Move-out and move-in cleaning in Madison and Dane County. Inside cabinets, drawers, closets and the fridge, so the home is spotless for new owners or tenants.',
+    description: 'Move-out, move-in and rental turnover cleaning in Madison and Dane County. Inside cabinets, drawers, closets and appliances, ready for new owners or tenants.',
     eyebrow: 'Move-in / move-out cleaning',
     h1: 'Move-in &amp; move-out cleaning in Madison, WI',
-    lead: 'Leave your old home spotless for the next owners or tenants, or make sure your new place is clean before you unpack. We bring the tools and supplies; you focus on the move.',
-    primaryCta: bookBtn, formService: 'Move-in / move-out cleaning',
+    lead: 'For empty homes: move-outs, move-ins, rental turnovers and property sales. We clean inside cabinets, appliances and every surface so the home is ready for its next chapter.',
+    primaryCta: bookBtn, formService: 'Move-in / move-out cleaning', imgAlt: 'Moving boxes stacked in an empty room', work: true,
     introH: 'One less thing on your moving checklist',
     intro: `<p>Moving is stressful enough without worrying about cleaning the place you’re leaving, the place you’re moving into, or both. Leave it to professionals who will work around your timeline and make sure the home is spotless for its next chapter.</p>
       <p><strong>Moving out?</strong> Once you’re out, we bring in our tools, equipment and supplies and go wide and deep through every room, including cabinets, drawers, closets and the inside of the fridge.</p>
+      <p><strong>Landlords and property managers:</strong> we handle rental and apartment turnovers between tenants, and homes being prepared for sale. Because the condition of an empty home varies, additional charges may apply. <a href="/contact/#quote">Request a quote</a> if you’re not sure.</p>
       <p><strong>Moving in?</strong> Make sure your new home is clean before your belongings arrive. If the space only needs a refresh, <a href="/standard-cleaning/">Standard Cleaning</a> may be enough. For a thorough reset, choose move-in or <a href="/deep-cleaning/">Deep Cleaning</a>. Not sure about the condition of the home? <a href="/contact/#quote">Ask us for a recommendation</a>.</p>`,
     asideH: 'How to get the best results',
     aside: [['box', 'Empty the home first', 'Boxes and bags out so we can reach every area'], ['calendar', 'Separate from movers & repairs', 'Schedule other crews on different days'], ['sparkle', 'Keep power & water on', 'Our equipment needs both until we finish'], ['clock', 'Book a few days early', 'Leave room for any touch-ups before your deadline']],
@@ -189,15 +197,16 @@ export default [
   servicePage({
     slug: 'office-cleaning', crumb: 'Office Cleaning', icon: 'building', schemaName: 'Office and Commercial Cleaning', serviceType: 'Office cleaning',
     title: 'Office & Commercial Cleaning in Madison, WI | Katharisma',
-    description: 'Office and small commercial cleaning in Madison and Dane County by background-checked professionals. Request a free consultation and a quote built around your space.',
+    description: 'Office and commercial cleaning in Madison and Dane County for offices, warehouses, daycares and nonprofits. Janitorial and window cleaning. Free consultation.',
     eyebrow: 'Office &amp; commercial cleaning',
     h1: 'Office &amp; commercial cleaning in Madison, WI',
-    lead: 'A clean workplace for your team and your clients. Tell us about your space and schedule and we’ll put together a cleaning plan and a quote that fits.',
-    primaryCta: btn('#svc-form', 'Request a consultation', 'primary', 'quote_cta_click'), formService: 'Office / commercial cleaning', formTitle: 'Request a free consultation',
+    lead: 'Janitorial and window cleaning for offices, buildings, warehouses, daycares and nonprofits, customized to your space and your schedule.',
+    primaryCta: btn('#svc-form', 'Request a consultation', 'primary', 'quote_cta_click'), formService: 'Office / commercial cleaning', formTitle: 'Request a free consultation', imgAlt: 'Cleaning supplies carried in a caddy',
     introH: 'Cleaning built around your business',
-    intro: `<p>Every workplace is different, so office cleaning is quoted individually rather than booked online. Share your space type, approximate size, how often you’d like cleaning and any priorities, and we’ll recommend a scope and frequency.</p>
-      <p>Our office clients get the same standards as our residential clients: cleaning professionals who pass a nationwide background check, arrive equipped with the tools and supplies they need, and a team that’s easy to reach when you need something adjusted.</p>
-      <p>Core tasks mirror our standard service: emptying bins, vacuuming and mopping, dusting surfaces, and cleaning restrooms and kitchen or break areas. We’ll confirm the exact checklist with you before the first visit.</p>`,
+    intro: `<p>Katharisma has provided cleaning services to many offices, warehouses and nonprofits across the Madison area. Every workplace is different, so we customize our service to the space, the way it’s used and the hours that work for you, and quote it individually rather than through online booking.</p>
+      <p><strong>What we clean:</strong> offices, commercial buildings, warehouses, daycares and nonprofit facilities, with janitorial cleaning on a recurring schedule plus window cleaning. We can also help before, during or after an event.</p>
+      <p>Share your space type, approximate size, how often you’d like cleaning and your priorities. We’ll agree the exact checklist with you before the first visit, so you know precisely what’s included.</p>
+      <p>Our commercial clients get the same standards as our residential clients: vetted, background-checked cleaning professionals who arrive with their own supplies, and a small, woman- and minority-owned local team that’s easy to reach when something needs adjusting.</p>`,
     asideH: 'How it starts',
     aside: [['mail', 'Tell us about your space', 'Use the form or call us'], ['walk', 'We recommend a plan', 'Scope and frequency to match your needs'], ['calendar', 'Schedule your cleans', 'Set up a recurring or one-time service'], ['heart', 'Adjust anytime', 'Tell us what to change and we’ll make it right']],
     asideCta: `<a class="btn btn--light" href="${SITE.phoneHref}" data-track="phone_click">${icon('phone')} Call ${SITE.phone}</a>`,

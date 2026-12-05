@@ -1,4 +1,10 @@
-import { SITE } from '../site.mjs';
+import { readFileSync } from 'node:fs';
+import { SITE, esc } from '../site.mjs';
+
+// The business's own Terms of Service (July 2025 version), reproduced verbatim.
+const TERMS = JSON.parse(readFileSync(new URL('../content/terms-2025.json', import.meta.url), 'utf8'));
+const linkify = (t) => t.replaceAll('support@katharismacleaningllc.com', '<a href="mailto:support@katharismacleaningllc.com">support@katharismacleaningllc.com</a>')
+  .replaceAll('608-315-5546', `<a href="${SITE.phoneHref}" data-track="phone_click">608-315-5546</a>`);
 import { hero } from './info.mjs';
 
 // Plain-language starting points. They describe only what this website does
@@ -35,24 +41,15 @@ ${hero('/privacy-policy/', 'Privacy policy', 'Legal', 'Privacy policy', `Last up
   {
     path: '/terms/',
     title: 'Terms of Service | Katharisma Cleaning',
-    description: 'Terms for booking cleaning services with Katharisma Cleaning, including payment, changes, cancellations and our satisfaction guarantee.',
+    description: 'Katharisma Cleaning terms of service: payment after your clean, 8-hour free cancellation, 24-hour satisfaction guarantee, pet policy and damage claims.',
     trail: [['Home', '/'], ['Terms of service', '/terms/']],
     body: `
-${hero('/terms/', 'Terms of service', 'Legal', 'Terms of service', `Last updated ${updated}`)}
+${hero('/terms/', 'Terms of service', 'Legal', 'Terms of service', 'Version dated July 2025')}
 <section class="section" style="padding-top:16px"><div class="wrap"><div class="prose">
-  <p>These terms summarize the policies that apply when you book a cleaning with ${SITE.name}.</p>
-  <h2>Booking and pricing</h2>
-  <p>Residential prices are based on the number of bedrooms and bathrooms and any extras selected, and are shown in the online booking form before you confirm. Office and commercial cleaning is quoted individually.</p>
-  <h2>Payment</h2>
-  <p>A valid credit or debit card is required to book. Your card is tokenized by Stripe and charged after your cleaning is completed.</p>
-  <h2>Changes and cancellations</h2>
-  <p>Changes to your package or appointment time can be made up to 24 hours before your booking. Late cancellations incur a fee.</p>
-  <h2>Access and preparation</h2>
-  <p>Please arrange access to the property (a key, access code or someone at home) and keep power and water on during the cleaning. See <a href="/preparing-for-the-cleaning/">preparing for your cleaning</a> for tips.</p>
-  <h2>Satisfaction guarantee</h2>
-  <p>If you’re not satisfied, let us know and we’ll re-clean within 24 hours. If you’re still not satisfied after the re-clean, we’ll refund your money.</p>
+  <div class="callout"><p><strong>In short:</strong> your card is charged only after your clean, with an emailed invoice. Cancel free up to 8 hours before, reschedule free up to 3 hours before (otherwise a $50 fee). Report any issue within 24 hours for a free re-clean of the affected areas, or a partial refund. Report any damage in writing within 48 hours. The full terms below apply.</p></div>
+  ${TERMS.map((b) => b.t === 'h2' ? `<h2>${esc(b.text)}</h2>` : b.t === 'ul' ? `<ul>${b.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : `<p>${linkify(esc(b.text))}</p>`).join('\n  ')}
   <h2>Contact</h2>
-  <p>Questions about these terms? Email <a href="mailto:${SITE.email}">${SITE.email}</a> or call ${SITE.phone}.</p>
+  <p>Questions about these terms? Email <a href="mailto:${SITE.supportEmail}">${SITE.supportEmail}</a> or call ${SITE.phone}.</p>
 </div></div></section>`,
   },
 ];

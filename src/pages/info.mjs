@@ -1,5 +1,5 @@
 import { SITE, FAQ, REVIEWS, esc } from '../site.mjs';
-import { icon, btn, breadcrumbs, faqList, quoteForm, ctaBand, reviewCard, steps, credentialStrip, areaList } from '../components.mjs';
+import { icon, btn, breadcrumbs, faqList, quoteForm, ctaBand, reviewCard, steps, credentialStrip, areaList, picture, workGallery } from '../components.mjs';
 
 const hero = (path, crumb, eyebrow, h1, lead, extra = '') => `
 <section class="page-hero">
@@ -12,7 +12,8 @@ const hero = (path, crumb, eyebrow, h1, lead, extra = '') => `
   </div>
 </section>`;
 
-// Help-center content: every answer comes from the current /help/ page.
+// Help-center content: answers come from the current /help/ page, updated
+// where the business's July 2025 Terms of Service differ (see docs/06-OWNER-INPUT.md).
 const HELP = [
   ['Getting started', [
     ['How do I book my first appointment?', 'Go to our <a href="/booking-page/" data-track="booking_click">online booking page</a>. Choose your service type (standard, deep or move-in/out), enter your bedrooms and bathrooms for an instant price, pick any extras such as inside the fridge or oven, and select your date and time. You can also call us at <a href="tel:+16083155546" data-track="phone_click">(608) 315-5546</a> if you have any issues.'],
@@ -23,6 +24,8 @@ const HELP = [
     FAQ.supplies,
     FAQ.extras,
     FAQ.home,
+    FAQ.same,
+    FAQ.pets,
   ]],
   ['Pricing & policies', [
     FAQ.pay,
@@ -38,10 +41,11 @@ const HELP = [
   ]],
   ['Trust & safety', [
     FAQ.trust,
-    ['What happens if something goes wrong during my appointment?', 'If something goes wrong, we’re here to make it right. Please let us know right away and we’ll take care of it. That’s our promise to you.'],
+    ['What happens if something goes wrong during my appointment?', 'If something goes wrong, we’re here to make it right. Please let us know right away by phone or at <a href="mailto:support@katharismacleaningllc.com">support@katharismacleaningllc.com</a> and we’ll take care of it.'],
+    FAQ.insured,
     ['Is my billing information kept safe and secure?', 'Yes. Our booking page is protected by SSL, the booking form has its own layer of 256-bit security, and card transactions are processed by Stripe on its own 256-bit security protocol. No credit card numbers are stored in our system, only a token that allows us to charge the card.'],
     FAQ.guarantee,
-    ['What is your refund policy?', 'If something isn’t done to your expectations, let us know and we’ll send a team to make it right within 24 hours. If you’re still not happy after the re-clean, we offer a full refund.'],
+    ['What is your refund policy?', 'Completed cleanings aren’t refunded except under our satisfaction guarantee: report a problem within 24 hours and choose a free re-clean of the affected areas or a partial refund for the unsatisfactory portion. Refunds are paid within 7 days. See our <a href="/terms/">terms of service</a> for details.'],
   ]],
 ];
 
@@ -77,14 +81,30 @@ ${ctaBand()}`,
   {
     path: '/reviews/',
     title: 'Client Reviews | Katharisma Cleaning, Madison WI',
-    description: 'Read what Madison-area families say about Katharisma Cleaning: personal, attentive, on time and above and beyond. Nextdoor Neighborhood Faves winner 2024 & 2025.',
+    description: 'What Madison-area clients and neighbors say about Katharisma Cleaning. Nextdoor Neighborhood Fave 2024 & 2025 and a Madison.com People’s Choice ’26 Favorite.',
     trail: [['Home', '/'], ['Reviews', '/reviews/']],
     body: `
-${hero('/reviews/', 'Reviews', 'Reviews', 'What our clients say', 'Real words from real Katharisma clients.')}
+${hero('/reviews/', 'Reviews', 'Reviews', 'What our clients say', 'Real words from Katharisma clients and Madison-area neighbors, shared on our website and on Nextdoor.')}
 ${credentialStrip()}
 <section class="section"><div class="wrap">
   <div class="cards cards--reviews">${REVIEWS.map((r) => reviewCard(r, true).replace('class="review"', 'class="review review--full"')).join('')}</div>
+  <p class="section__foot"><a class="link-arrow" href="${SITE.social.nextdoor}" rel="noopener" target="_blank">Read more neighbor recommendations on Nextdoor ${icon('arrow')}</a></p>
 </div></section>
+<section class="section section--tint" aria-labelledby="awards-h"><div class="wrap">
+  <div class="section__head"><p class="eyebrow">Recognition</p><h2 id="awards-h">Voted a local favorite</h2>
+    <p>Recognition comes from the people we clean for. Thank you to every neighbor who voted for us.</p></div>
+  <div class="awards">
+    <figure class="award">
+      ${picture('award-nextdoor-2025', 'Katharisma’s 2025 Nextdoor Neighborhood Fave winner letter with the green Neighborhood Fave badge', '(min-width: 760px) 340px, 92vw')}
+      <figcaption><strong>Nextdoor Neighborhood Fave</strong> Voted by neighbors in 2024 and again in 2025.</figcaption>
+    </figure>
+    <figure class="award">
+      ${picture('award-peoples-choice-2026', 'Madison.com People’s Choice ’26 Favorite badge for Katharisma Cleaning', '(min-width: 760px) 420px, 92vw')}
+      <figcaption><strong>Madison.com People’s Choice</strong> Named a 2026 Favorite.</figcaption>
+    </figure>
+  </div>
+</div></section>
+${workGallery({ heading: 'See the difference for yourself', intro: 'Before-and-after photos from our own jobs.' })}
 <section class="section section--tint"><div class="wrap center-msg">
   <h2>Had a great clean?</h2>
   <p>Reviews help other families find a cleaner they can trust. We’d be grateful if you shared your experience.</p>
@@ -159,7 +179,7 @@ ${hero('/booking-page/', 'Book online', 'Book online', 'Book your cleaning', `Ch
   <li>${icon('check')} Instant price</li>
   <li>${icon('check')} Charged only after your clean</li>
   <li>${icon('check')} Background-checked cleaners</li>
-  <li>${icon('check')} 100% satisfaction guarantee</li>
+  <li>${icon('check')} 24-hour satisfaction guarantee</li>
 </ul>`)}
 <section class="section" style="padding-top:8px"><div class="wrap">
   <div class="booking-embed">

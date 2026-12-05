@@ -1,5 +1,7 @@
 // Central business data. Every fact here was verified against the live site
-// (katharismacleaningllc.com) or a published third-party source. Edit here and
+// (katharismacleaningllc.com), files in its WordPress media library (Site-content.pdf,
+// Katharisma-Terms-Of-Service.docx, 2025), the business's own Nextdoor page, or the
+// BRAVA Magazine profile. Edit here and
 // rebuild: the header, footer, schema and pages all read from this object.
 export const SITE = {
   url: 'https://katharismacleaningllc.com',
@@ -10,6 +12,7 @@ export const SITE = {
   phoneHref: 'tel:+16083155546',
   phoneE164: '+1-608-315-5546',
   email: 'info@katharismacleaningllc.com',
+  supportEmail: 'support@katharismacleaningllc.com', // named in the 2025 Terms of Service
   // Mailing address published in the BRAVA Magazine profile. It is a P.O. box,
   // so it is shown as a mailing address only (service-area business).
   mailing: { street: 'P.O. Box 44162', city: 'Madison', region: 'WI', zip: '53744' },
@@ -32,17 +35,19 @@ export const SITE = {
 };
 
 export const SERVICES = [
-  { slug: 'standard-cleaning', name: 'Standard Cleaning', short: 'Recurring upkeep', icon: 'home',
+  { slug: 'standard-cleaning', name: 'Standard Cleaning', short: 'Recurring upkeep', icon: 'home', img: 'svc-standard',
     blurb: 'Weekly, every-other-week or monthly cleaning that keeps your kitchen, bathrooms and living spaces consistently fresh.' },
-  { slug: 'deep-cleaning', name: 'Deep Cleaning', short: 'Top-to-bottom reset', icon: 'sparkle',
+  { slug: 'deep-cleaning', name: 'Deep Cleaning', short: 'Top-to-bottom reset', icon: 'sparkle', img: 'svc-deep',
     blurb: 'A detailed clean of baseboards, blinds, doors, switches and the neglected spots. Recommended for first-time clients.' },
-  { slug: 'move-in-out-cleaning', name: 'Move-In / Move-Out Cleaning', short: 'Empty-home clean', icon: 'box',
-    blurb: 'Inside cabinets, drawers, closets and the fridge, so the home is ready for new owners, tenants or your own move-in day.' },
-  { slug: 'office-cleaning', name: 'Office & Commercial Cleaning', short: 'For businesses', icon: 'building',
-    blurb: 'Cleaning for offices and small commercial spaces, scheduled around your hours. Quoted after a quick conversation about your space.' },
+  { slug: 'move-in-out-cleaning', name: 'Move-In / Move-Out Cleaning', short: 'Empty-home clean', icon: 'box', img: 'svc-move',
+    blurb: 'Inside cabinets, drawers, closets and the fridge. Ideal for rental and apartment turnovers, property sales and new tenants.' },
+  { slug: 'office-cleaning', name: 'Office & Commercial Cleaning', short: 'For businesses', icon: 'building', img: 'svc-office',
+    blurb: 'Offices, buildings, warehouses, daycares and nonprofits. Janitorial and window cleaning, customized to your space and schedule.' },
 ];
 
-// Verified testimonials, published on the current site's /reviews/ page.
+// Verified testimonials: the first three are published on the current site's
+// /reviews/ page; the last two are public recommendations on the business's
+// Nextdoor page (initials and town as Nextdoor shows them).
 export const REVIEWS = [
   { name: 'Brittyn C.', service: 'Deep clean + every-other-week cleaning',
     short: 'We started off with a deep clean and set up every other week cleaning after that. It’s been a game changer.',
@@ -53,7 +58,30 @@ export const REVIEWS = [
   { name: 'Jara R.', service: 'Moving help',
     short: 'Great with organization, creative, solution-focused, goes above and beyond in everything.',
     text: 'I reached out to Katharisma in the middle of a very difficult move and the cleaner helped me organize and clean when I was most desperate for it. They even cooked for me one day. They are amazing! Great with organization, creative, solution-focused, goes above and beyond in everything, and on top of that, the cleaner is an excellent human being. A business to be supported!' },
+  { name: 'M. G.', service: 'Madison, WI · via Nextdoor', source: 'nextdoor',
+    short: 'We rely on Katharisma cleaning for a lot of help with regular cleaning and special deep cleaning projects and organization. I cannot recommend them more!',
+    text: 'We rely on Katharisma cleaning for a lot of help with regular cleaning and special deep cleaning projects and organization. I cannot recommend them more!' },
+  { name: 'V. K.', service: 'Madison, WI · via Nextdoor', source: 'nextdoor',
+    short: 'Katharisma Cleaning: Yazmin is SO good!',
+    text: 'Katharisma Cleaning: Yazmin is SO good!' },
 ];
+
+// Real before/after photos of Katharisma jobs, published in the business's
+// Nextdoor photo gallery. Files: src/assets/img/photos/work-*.
+export const WORK = [
+  { img: 'work-faucet', title: 'Shower fixture', text: 'Buildup removed from a shower valve and trim, back to a shine.', alt: 'Before and after: shower faucet covered in hard-water stains, then clean and shiny' },
+  { img: 'work-cabinet', title: 'Cabinet interior', text: 'Grime and debris cleared from inside a cabinet.', alt: 'Before and after: dirty cabinet interior with debris, then wiped clean' },
+  { img: 'work-drawer', title: 'Drawer interior', text: 'Crumbs, an old label and residue cleaned out of a drawer.', alt: 'Before and after: drawer with crumbs and residue, then clean' },
+  { img: 'work-bathroom', title: 'Bathroom finish', text: 'A toilet and floor after a Katharisma clean.', alt: 'Freshly cleaned white toilet and bathroom floor after a Katharisma clean' },
+];
+
+// Recognition: Nextdoor 2024 & 2025 (Nextdoor page + award letter photo),
+// 2026 People's Choice Favorite (business's own Nextdoor post, Sep 2026),
+// memberships and BRAVA feature (BRAVA Magazine profile).
+export const AWARDS = {
+  short: 'Nextdoor Neighborhood Fave 2024 & 2025 · Madison.com People’s Choice ’26 Favorite',
+  members: ['Fitchburg Chamber of Commerce', 'ISSA', 'MABA', 'AASCW'],
+};
 
 // Verified checklists, taken from the current service pages.
 export const CHECKLIST = {
@@ -64,10 +92,10 @@ export const CHECKLIST = {
     'Bathrooms': ['Clean countertops', 'Scrub toilets', 'Clean sinks', 'Scrub tub & shower', 'Polish mirrors'],
   },
   deep: {
-    'All areas': ['Everything in Standard, plus:', 'Clean baseboards', 'Clean light switches', 'Clean window ledges', 'Dust & wipe doors', 'Dust blinds'],
+    'All areas': ['Everything in Standard, plus:', 'Wash baseboards', 'Clean light switches & light fixtures', 'Clean window ledges', 'Dust & wipe doors', 'Dust blinds', 'Behind & under furniture and appliances (where reachable by tool)'],
     'Kitchen': ['Wipe the fridge', 'Clean countertops', 'Wipe appliances', 'Clean the sink', 'Clean outside of oven', 'Microwave inside & out'],
     'Bedrooms': ['Dust surfaces', 'Wipe tables'],
-    'Bathrooms': ['Clean countertops', 'Scrub toilets', 'Clean sinks', 'Scrub tub & shower', 'Polish mirrors'],
+    'Bathrooms': ['Clean countertops', 'Scrub toilets', 'Clean sinks', 'Scrub tub & shower', 'Remove soap scum & stubborn buildup', 'Polish mirrors'],
   },
   move: {
     'All areas': ['Everything in Deep, plus:', 'Baseboards & light switches', 'Window ledges, doors & blinds'],
@@ -85,6 +113,8 @@ export const COMPARE = [
   ['Bathrooms: toilets, tub, shower, mirrors', true, true, true],
   ['Baseboards & light switches', false, true, true],
   ['Window ledges, doors & blinds', false, true, true],
+  ['Behind & under reachable furniture and appliances', false, true, true],
+  ['Grease, soap scum & built-up grime', false, true, true],
   ['Inside the fridge', 'Add-on', 'Add-on', true],
   ['Inside cabinets & drawers', false, false, true],
   ['Closets', false, false, true],
@@ -98,10 +128,13 @@ export const FAQ = {
   pay: ['When am I charged?', 'You add a credit or debit card when you book. It’s securely tokenized by Stripe and isn’t charged until after your cleaning is finished. No card numbers are stored in our system.'],
   supplies: ['Do you bring your own supplies and equipment?', 'Yes, we bring our own cleaning supplies and equipment. Green, eco-friendly products are available on request. Just let us know in advance so we can prepare.'],
   trust: ['Can I trust the cleaning professional in my home?', 'Every cleaner is interviewed and passes a detailed nationwide background check as the last step of our screening process. We also do a walkthrough with you before and after every clean.'],
-  guarantee: ['What is your satisfaction guarantee?', 'If you’re not happy with any part of your cleaning, tell us and we’ll come back and re-clean within 24 hours. If you’re still not satisfied after the re-clean, we’ll refund your money.'],
+  guarantee: ['What is your satisfaction guarantee?', 'If any area was missed or isn’t up to standard, let us know within 24 hours of your clean and we’ll come back to re-clean the affected areas free of charge. If you’d rather not have a re-clean, you can request a partial refund for the unsatisfactory portion instead.'],
+  insured: ['Are your cleaners insured?', 'Yes. Our cleaning professionals are independent contractors who are required to carry their own liability insurance. If anything is accidentally damaged, report it in writing within 48 hours of your clean and it will be repaired or the replacement value paid.'],
+  same: ['Will I get the same cleaner each time?', 'We do our best to assign the same cleaner to regular clients. We’ll always tell you who is coming before your visit, and let you know in advance if your cleaner changes.'],
+  pets: ['I have pets. Is that OK?', 'Of course. Just tell us about your pets before your first visit and how they’ll be secured while we clean. Pets that might get in the way, escape or feel stressed should be kept in a separate room or away during the visit.'],
   extras: ['Can I request extras or special tasks?', 'Yes. Extras like inside the fridge, inside the oven and inside windows can be selected when you book. For anything else, reply to your confirmation email or add a note in your account.'],
   first: ['Which service should I book first?', 'We recommend a Deep Cleaning for first-time clients and for anyone who hasn’t had a professional clean in a while. After that, Standard Cleaning keeps things in order at the frequency you choose.'],
-  cancel: ['Can I change or cancel my appointment?', 'Changes to your package or time can be made up to 24 hours before your booking. Because our team’s schedule is planned in advance, late cancellations incur a fee.'],
+  cancel: ['Can I change or cancel my appointment?', 'You can cancel free of charge up to 8 hours before your scheduled start time, and reschedule free of charge up to 3 hours before. Later cancellations or reschedules incur a $50 fee.'],
   home: ['Do I need to be home during the cleaning?', 'No. You can provide a key or access code, or have someone home to let us in. We’ll contact you before your appointment to arrange access.'],
 };
 

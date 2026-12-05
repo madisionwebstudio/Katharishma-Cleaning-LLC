@@ -129,6 +129,22 @@
     }
   }
 
+  /* ---- "Which cleaning do I need?" guide ---- */
+  d.querySelectorAll('[data-guide]').forEach(function (g) {
+    var wrap = g.closest('.guide');
+    var q2 = g.querySelector('[data-guide-q2]');
+    wrap.classList.add('is-js');
+    g.addEventListener('change', function () {
+      var home = g.querySelector('[name=g-home]:checked');
+      var last = g.querySelector('[name=g-last]:checked');
+      q2.hidden = !home || home.value !== 'furnished';
+      var pick = !home ? null : home.value === 'empty' ? 'move' : last ? (last.value === 'recent' ? 'standard' : 'deep') : null;
+      wrap.querySelectorAll('[data-res]').forEach(function (r) { r.classList.toggle('is-pick', r.getAttribute('data-res') === pick); });
+      wrap.classList.toggle('has-pick', !!pick);
+      if (pick) track('guide_result', { result: pick });
+    });
+  });
+
   /* ---- Footer year ---- */
   d.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = today.getFullYear(); });
 
